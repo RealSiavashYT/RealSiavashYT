@@ -1,13 +1,229 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="0; url=/EN/Home/">
-    <title>Siavash | Official Website</title>
+    <meta name="theme-color" content="#080808">
+    <title>Siavash | Welcome</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #080808;
+            color: #F5F5F5;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background decoration */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: #FFCC00;
+            opacity: 0.07;
+            filter: blur(130px);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .pixels {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(#252525 1px, transparent 1px),
+                linear-gradient(90deg, #252525 1px, transparent 1px);
+            background-size: 45px 45px;
+            mask-image: linear-gradient(to bottom, transparent, black, transparent);
+            opacity: 0.25;
+        }
+
+        .container {
+            width: min(90%, 500px);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 45px 30px;
+            border: 1px solid #292929;
+            background: rgba(17, 17, 17, 0.85);
+            border-radius: 18px;
+            box-shadow: 0 20px 80px #00000080;
+            animation: appear 0.8s ease;
+        }
+
+        .logo {
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #FFCC00;
+        }
+
+        .symbol {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 25px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #FFCC00;
+            color: #FFCC00;
+            font-size: 27px;
+            border-radius: 14px;
+            box-shadow: 0 0 30px #FFCC0020;
+            animation: glow 2s infinite alternate;
+        }
+
+        h1 {
+            font-size: clamp(30px, 7vw, 43px);
+            margin-bottom: 12px;
+            font-weight: 900;
+        }
+
+        h1 span {
+            color: #FFCC00;
+        }
+
+        .description {
+            color: #A3A3A3;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .loading {
+            width: 100%;
+            height: 4px;
+            background: #292929;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 13px;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: #FFCC00;
+            animation: load 3s linear forwards;
+        }
+
+        .status {
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            text-decoration: none;
+            background: #FFCC00;
+            color: #080808;
+            padding: 14px 28px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 900;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #FFD633;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px #FFCC0030;
+        }
+
+        .footer {
+            color: #555;
+            font-size: 11px;
+            margin-top: 35px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes load {
+            to { width: 100%; }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px #FFCC0010; }
+            to { box-shadow: 0 0 30px #FFCC0040; }
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <p>Redirecting...</p>
-    <a href="/EN/Home/index.html">Enter Website</a>
+    <div class="pixels"></div>
+
+    <main class="container">
+
+        <div class="logo">REAL<span>SIAVASH</span>YT</div>
+
+        <div class="symbol">&lt;/&gt;</div>
+
+        <h1>HEY, <span>WELCOME!</span></h1>
+
+        <p class="description">
+            Welcome to my official website.<br>
+            You're being redirected to the main page.
+        </p>
+
+        <div class="loading">
+            <div class="progress"></div>
+        </div>
+
+        <p class="status">
+            INITIALIZING... <span id="countdown">3</span>
+        </p>
+
+        <a class="button" href="/EN/Home/">
+            ENTER WEBSITE &nbsp; →
+        </a>
+
+        <div class="footer">
+            © 2026 SIAVASH · ALL RIGHTS RESERVED
+        </div>
+
+    </main>
+
+    <script>
+        let seconds = 3;
+        const countdown = document.getElementById("countdown");
+
+        const timer = setInterval(() => {
+            seconds--;
+            countdown.textContent = seconds;
+
+            if (seconds <= 0) {
+                clearInterval(timer);
+                window.location.href = "/EN/Home/";
+            }
+        }, 1000);
+    </script>
 </body>
 </html>
